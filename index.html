@@ -10,8 +10,10 @@
             margin: 0;
             padding: 0;
             height: 100%;
-            background-color: #FFFDF9;
+            /* Light goldish/champagne background for a clean, premium look */
+            background-color: #F1E3A8;
             font-family: Arial, sans-serif;
+            color: #1E4620;
         }
         
         .main-wrapper {
@@ -20,11 +22,12 @@
             height: 100vh;
             overflow: hidden;
         }
-0
+
         /* Fixed Top Header Banner */
         .sticky-header {
-            background-color: #F4EFE3;
-            border-bottom: 3px solid #D4AF37;
+            /* Brighter warm gold accent for the top header */
+            background-color: #F5D76E;
+            border-bottom: 3px solid #2E6F40;
             padding: 12px 10px;
             text-align: center;
             flex-shrink: 0;
@@ -37,17 +40,17 @@
         }
 
         .sticky-header h1 {
-            color: #D4AF37; 
+            color: #1E4620; 
             margin: 0 0 4px 0;
             font-size: 22px;
             text-transform: uppercase;
             letter-spacing: 1px;
-            text-shadow: 1px 1px 0px #1A331E;
+            text-shadow: 1px 1px 0px #FFF9E6;
         }
 
         .sticky-header .subtitle {
             font-size: 12px;
-            color: #1A331E;
+            color: #1E4620;
             margin: 0;
             font-weight: bold;
         }
@@ -69,9 +72,9 @@
             margin-bottom: 15px;
         }
         .filter-btn {
-            background-color: #1A331E;
+            background-color: #2E6F40;
             color: #FFFDF9;
-            border: 2px solid #D4AF37;
+            border: 2px solid #2E6F40;
             padding: 8px 14px;
             border-radius: 5px;
             font-size: 13px;
@@ -79,8 +82,8 @@
             cursor: pointer;
         }
         .filter-btn:active {
-            background-color: #D4AF37;
-            color: #1A331E;
+            background-color: #F5D76E;
+            color: #1E4620;
         }
 
         #product-list {
@@ -90,14 +93,16 @@
             margin-bottom: 25px;
         }
         .product-card {
-            background-color: #F4EFE3; 
-            border: 2px solid #1A331E;
+            /* Smooth light gold product cards */
+            background-color: #F9E79F; 
+            border: 2px solid #2E6F40;
             padding: 12px 5px;
             border-radius: 8px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
         }
         .product-card img {
             border-radius: 4px;
@@ -106,15 +111,15 @@
         .product-info {
             font-size: 13px;
             font-weight: bold;
-            color: #1A331E;
+            color: #1E4620;
             margin-bottom: 8px;
             text-align: center;
             line-height: 1.4;
         }
         .add-btn {
-            background-color: #1A331E;
+            background-color: #2E6F40;
             color: #FFFDF9;
-            border: 1px solid #D4AF37;
+            border: 1px solid #2E6F40;
             padding: 6px 12px;
             border-radius: 4px;
             font-size: 12px;
@@ -122,35 +127,36 @@
             cursor: pointer;
         }
         .add-btn:active {
-            background-color: #D4AF37;
-            color: #1A331E;
+            background-color: #F1E3A8;
+            color: #1E4620;
         }
 
-        /* Bottom Order Summary Sticky Panel */
+        /* Bottom Order Summary Panel */
         .calc-box {
-            background-color: #1A331E;
+            /* Changed from heavy dark color to a clean, bright medium-light green */
+            background-color: #2E6F40;
             color: #FFFDF9;
             padding: 15px;
-            border-top: 3px solid #D4AF37;
+            border-top: 3px solid #F5D76E;
             text-align: left;
             flex-shrink: 0;
-            box-shadow: 0 -5px 15px rgba(0,0,0,0.3);
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.15);
             z-index: 20;
         }
         .calc-box h2 {
             margin-top: 0;
-            color: #D4AF37;
+            color: #F5D76E;
             text-align: center;
             margin-bottom: 10px;
             font-size: 16px;
         }
         .mode-container {
-            display: flex;
-            background-color: #F4EFE3;
+            background-color: #F9E79F;
             padding: 3px;
             border-radius: 6px;
             margin-bottom: 10px;
-            border: 1px solid #D4AF37;
+            border: 1px solid #F5D76E;
+            display: flex;
         }
         .mode-toggle-btn {
             flex: 1;
@@ -159,14 +165,14 @@
             padding: 6px;
             font-size: 11px;
             font-weight: bold;
-            color: #1A331E;
+            color: #1E4620;
             border-radius: 4px;
             cursor: pointer;
         }
         .mode-toggle-btn.active {
-            background-color: #1A331E;
+            background-color: #2E6F40;
             color: #FFFDF9;
-            border: 1px solid #D4AF37;
+            border: 1px solid #2E6F40;
         }
         #cart-items-container {
             max-height: 90px;
@@ -177,15 +183,15 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px dashed #D4AF37;
+            border-bottom: 1px dashed #F5D76E;
             padding: 6px 0;
             font-size: 13px;
             color: #FFFDF9; 
         }
         .cart-qty-btn {
-            background-color: #D4AF37;
+            background-color: #F5D76E;
             border: none;
-            color: #1A331E;
+            color: #1E4620;
             font-weight: bold;
             padding: 1px 6px;
             margin: 0 3px;
@@ -203,7 +209,7 @@
             cursor: pointer;
         }
         .total-section {
-            border-top: 1px solid #D4AF37;
+            border-top: 1px solid #F5D76E;
             padding-top: 5px;
         }
         .result-line {
@@ -213,7 +219,7 @@
             color: #FFFDF9; 
         }
         .highlight {
-            color: #D4AF37;
+            color: #F5D76E;
             font-size: 16px;
         }
         .whatsapp-btn {
@@ -231,7 +237,7 @@
         .empty-text {
             font-style: italic;
             color: #FFFDF9;
-            opacity: 0.7;
+            opacity: 0.8;
             text-align: center;
             margin: 5px 0;
             font-size: 13px;
@@ -242,7 +248,7 @@
             .sticky-header { width: 100%; position: absolute; top: 0; left: 0; box-sizing: border-box; }
             .scrollable-content { flex: 1; padding-top: 100px; padding-right: 20px; text-align: left; }
             #product-list { grid-template-columns: 1fr 1fr 1fr; }
-            .calc-box { width: 340px; height: 100vh; border-left: 3px solid #D4AF37; border-top: none; padding-top: 100px; }
+            .calc-box { width: 340px; height: 100vh; border-left: 3px solid #F5D76E; border-top: none; padding-top: 100px; }
             #cart-items-container { max-height: 50vh; }
         }
     </style>
@@ -253,7 +259,7 @@
         
         <div class="sticky-header">
             <h1>Orenyon Supplies</h1>
-            <div class="subtitle">Cereal, Legume & Grocery Store • Pi Ecosystem</div>
+            <div class="subtitle">Cereal & Legume Store • Pi Ecosystem</div>
         </div>
         
         <div class="scrollable-content">
@@ -261,7 +267,6 @@
                 <button class="filter-btn" onclick="filterCategory('All')">All</button>
                 <button class="filter-btn" onclick="filterCategory('Retail Grains')">Retail</button>
                 <button class="filter-btn" onclick="filterCategory('Wholesale Bags')">Wholesale</button>
-                <button class="filter-btn" onclick="filterCategory('Grocery')">Grocery</button>
             </div>
 
             <div id="product-list"></div>
@@ -272,7 +277,7 @@
             
             <div class="mode-container">
                 <button id="btn-pioneer" class="mode-toggle-btn active" onclick="setCustomerMode('pioneer')">Pioneer (80/20 GCV)</button>
-                <button id="btn-standard" class="mode-toggle-btn" onclick="standardMode('standard')">Standard (100% Cash)</button>
+                <button id="btn-standard" class="mode-toggle-btn" onclick="setCustomerMode('standard')">Standard (100% Cash)</button>
             </div>
             
             <div id="cart-items-container">
@@ -292,29 +297,24 @@
 
     <script>
         let productCatalog = [
-            { id: "p1", name: "Maize (Retail)", category: "Retail Grains", pricePerUnit: 65, unit: "kg" },
-            { id: "w1", name: "Maize (Wholesale Bag)", category: "Wholesale Bags", pricePerUnit: 5200, unit: "90kg bag" },
+            { id: "p1", name: "White Maize (Retail)", category: "Retail Grains", pricePerUnit: 65, unit: "kg" },
+            { id: "w1", name: "White Maize (Wholesale Bag)", category: "Wholesale Bags", pricePerUnit: 5200, unit: "90kg bag" },
             
             { id: "p2", name: "Pishori Rice (Retail)", category: "Retail Grains", pricePerUnit: 150, unit: "kg" },
             { id: "w2", name: "Pishori Rice (Wholesale Bag)", category: "Wholesale Bags", pricePerUnit: 7000, unit: "50kg bag" },
             
-            { id: "p3", name: "Sindano Rice (Retail)", category: "Retail Grains", pricePerUnit: 110, unit: "kg" },
-            { id: "w3", name: "Sindano Rice (Wholesale Bag)", category: "Wholesale Bags", pricePerUnit: 5200, unit: "50kg bag" },
+            { id: "p3", name: "Local Rice (Retail)", category: "Retail Grains", pricePerUnit: 110, unit: "kg" },
+            { id: "w3", name: "Local Rice (Wholesale Bag)", category: "Wholesale Bags", pricePerUnit: 5200, unit: "50kg bag" },
             
-            { id: "p4", name: "Yellow Beans (Retail)", category: "Retail Grains", pricePerUnit: 140, unit: "kg" },
-            { id: "w4", name: "Yellow Beans (Wholesale Bag)", category: "Wholesale Bags", pricePerUnit: 12000, unit: "90kg bag" },
+            { id: "p4", name: "Beans (Retail)", category: "Retail Grains", pricePerUnit: 140, unit: "kg" },
+            { id: "w4", name: "Beans (Wholesale Bag)", category: "Wholesale Bags", pricePerUnit: 12000, unit: "90kg bag" },
             
-            { id: "p6", name: "Green Grams", category: "Retail Grains", pricePerUnit: 130, unit: "kg" },
+            { id: "p6", name: "Green Grams (Ndengu)", category: "Retail Grains", pricePerUnit: 130, unit: "kg" },
             { id: "p7", name: "Sorghum", category: "Retail Grains", pricePerUnit: 90, unit: "kg" },
             { id: "p8", name: "Millet", category: "Retail Grains", pricePerUnit: 100, unit: "kg" },
             { id: "p9", name: "Lentils (Kamande)", category: "Retail Grains", pricePerUnit: 160, unit: "kg" },
-            { id: "p10", name: "Cowpeas", category: "Retail Grains", pricePerUnit: 115, unit: "kg" },
-            { id: "p11", name: "Groundnuts", category: "Retail Grains", pricePerUnit: 180, unit: "kg" },
-            
-            { id: "g1", name: "Cooking Oil", category: "Grocery", pricePerUnit: 210, unit: "litre" },
-            { id: "g2", name: "Onions", category: "Grocery", pricePerUnit: 130, unit: "kg" },
-            { id: "g3", name: "Tomatoes", category: "Grocery", pricePerUnit: 95, unit: "kg" },
-            { id: "g4", name: "Potatoes", category: "Grocery", pricePerUnit: 80, unit: "kg" }
+            { id: "p10", name: "Black Beans (Njahe)", category: "Retail Grains", pricePerUnit: 115, unit: "kg" },
+            { id: "p11", name: "Groundnuts", category: "Retail Grains", pricePerUnit: 180, unit: "kg" }
         ];
 
         const KES_GCV_RATE = 40699298.45;
@@ -333,7 +333,7 @@
                 const card = document.createElement("div");
                 card.className = "product-card";
                 card.innerHTML = `
-                    <div class="product-info">${item.name}<br><span style="color:#D4AF37;">${item.pricePerUnit} KES</span> / ${item.unit}</div>
+                    <div class="product-info">${item.name}<br><span style="color:#2E6F40; font-weight: 800;">${item.pricePerUnit} KES</span> / ${item.unit}</div>
                     <button class="add-btn" onclick="addToCart('${item.id}')">+ Add</button>
                 `;
                 container.appendChild(card);
@@ -419,7 +419,7 @@
                         <button class="cart-qty-btn" onclick="changeQuantity('${item.product.id}', -1)">-</button>
                         <span>${item.quantity}</span>
                         <button class="cart-qty-btn" onclick="changeQuantity('${item.product.id}', 1)">+</button>
-                        <span style="margin-left:5px; color:#D4AF37; font-weight: bold;">${itemCost} KES</span>
+                        <span style="margin-left:5px; color:#F5D76E; font-weight: bold;">${itemCost} KES</span>
                         <button class="remove-btn" onclick="removeFromCart('${item.product.id}')">X</button>
                     </div>
                 `;
