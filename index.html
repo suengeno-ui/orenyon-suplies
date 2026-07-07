@@ -10,7 +10,6 @@
             margin: 0;
             padding: 0;
             height: 100%;
-            /* Light goldish/champagne background for a clean, premium look */
             background-color: #F1E3A8;
             font-family: Arial, sans-serif;
             color: #1E4620;
@@ -25,7 +24,6 @@
 
         /* Fixed Top Header Banner */
         .sticky-header {
-            /* Brighter warm gold accent for the top header */
             background-color: #F5D76E;
             border-bottom: 3px solid #2E6F40;
             padding: 12px 10px;
@@ -53,6 +51,31 @@
             color: #1E4620;
             margin: 0;
             font-weight: bold;
+        }
+
+        /* Auth Status Bar */
+        .auth-status-bar {
+            background-color: #2E6F40;
+            color: #FFFDF9;
+            width: 100%;
+            padding: 6px 10px;
+            font-size: 12px;
+            font-weight: bold;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .auth-btn {
+            background-color: #F5D76E;
+            color: #1E4620;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
         }
 
         /* Scrollable Shop Content Area */
@@ -93,7 +116,6 @@
             margin-bottom: 25px;
         }
         .product-card {
-            /* Smooth light gold product cards */
             background-color: #F9E79F; 
             border: 2px solid #2E6F40;
             padding: 12px 5px;
@@ -133,7 +155,6 @@
 
         /* Bottom Order Summary Panel */
         .calc-box {
-            /* Changed from heavy dark color to a clean, bright medium-light green */
             background-color: #2E6F40;
             color: #FFFDF9;
             padding: 15px;
@@ -246,9 +267,9 @@
         @media (min-width: 768px) {
             .main-wrapper { flex-direction: row; }
             .sticky-header { width: 100%; position: absolute; top: 0; left: 0; box-sizing: border-box; }
-            .scrollable-content { flex: 1; padding-top: 100px; padding-right: 20px; text-align: left; }
+            .scrollable-content { flex: 1; padding-top: 130px; padding-right: 20px; text-align: left; }
             #product-list { grid-template-columns: 1fr 1fr 1fr; }
-            .calc-box { width: 340px; height: 100vh; border-left: 3px solid #F5D76E; border-top: none; padding-top: 100px; }
+            .calc-box { width: 340px; height: 100vh; border-left: 3px solid #F5D76E; border-top: none; padding-top: 130px; }
             #cart-items-container { max-height: 50vh; }
         }
     </style>
@@ -260,6 +281,10 @@
         <div class="sticky-header">
             <h1>Orenyon Supplies</h1>
             <div class="subtitle">Cereal & Legume Store • Pi Ecosystem</div>
+            <div class="auth-status-bar">
+                <span id="auth-text">Initializing Pi SDK...</span>
+                <button id="auth-action-btn" class="auth-btn" style="display:none;" onclick="handleSignIn()">Sign In</button>
+            </div>
         </div>
         
         <div class="scrollable-content">
@@ -321,6 +346,72 @@
         let activeCategory = "All";
         let customerMode = "pioneer"; 
         let shoppingCart = [];
+        let authenticatedUser = null;
+
+        async function initPiNetwork() {
+            const authText = document.getElementById("auth-text");
+            const authBtn = document.getElementById("auth-action-btn");
+            try {
+                // Enabled sandbox: true for testing in development
+                await Pi.init({ version: "2.0", sandbox: true });
+                authText.innerText = "Pi SDK Ready. Authenticating...";
+                await runPiAuthentication();
+            } catch (err) {
+                console.error("Pi SDK Init Error:", err);
+                authText.innerText = "Authentication Required";
+                authBtn.style.display = "block";
+            }
+        }
+
+        async function runPiAuthentication() {
+            const authText = document.getElementById("auth-text");
+            const authBtn = document.getElementById("auth-action-btn");
+            try {
+                const scopes = ['username'];
+                const authResult = await Pi.authenticate(scopes, onIncompletePaymentFound);
+                
+                authText.innerText = "Verifying session...";
+                const backendResult = await verifyUserTokenWithBackend(authResult.accessToken);
+                
+                if (backendResult && backendResult.uid) {
+                    authenticatedUser = authResult.user;
+                    authText.innerText = `Pioneer: ${authResult.user.username}`;
+                    authBtn.style.display = "none";
+                } else {
+                    throw new Error("Backend verification failed");
+                }
+            } catch (authErr) {
+                console.error("Authentication failed:", authErr);
+                authText.innerText = "Sign In Failed";
+                authBtn.style.display = "block";
+            }
+        }
+
+        async function verifyUserTokenWithBackend(accessToken) {
+            try {
+                const response = await fetch("https://api.minepi.com/v2/me", {
+                    method: "GET",
+                    headers: {
+                        "Authorization": `Bearer ${accessToken}`
+                    }
+                });
+                if (!response.ok) {
+                    throw new Error(`HTTP error status: ${response.status}`);
+                }
+                return await response.json();
+            } catch (error) {
+                console.error("Token verification call failed:", error);
+                return null;
+            }
+        }
+
+        function onIncompletePaymentFound(payment) {
+            console.log("Incomplete payment metadata found:", payment);
+        }
+
+        function handleSignIn() {
+            runPiAuthentication();
+        }
 
         function displayProducts() {
             const container = document.getElementById("product-list");
@@ -451,8 +542,9 @@
             const kesAmt = document.getElementById("kes-output").innerText;
             const piAmt = document.getElementById("pi-output").innerText;
             
+            let userTag = authenticatedUser ? `\nOrdered By Pioneer: @${authenticatedUser.username}` : "";
             let orderType = customerMode === "pioneer" ? "PIONEER ORDER (80% Cash / 20% Pi GCV)" : "STANDARD ORDER (100% Cash)";
-            let message = `Hello Orenyon Supplies, I want to place an order:\n\nType: ${orderType}\n\nItems Ordered:\n`;
+            let message = `Hello Orenyon Supplies, I want to place an order:${userTag}\n\nType: ${orderType}\n\nItems Ordered:\n`;
             
             shoppingCart.forEach(item => {
                 const cost = item.product.pricePerUnit * item.quantity;
@@ -474,6 +566,7 @@
 
         window.onload = () => {
             displayProducts();
+            initPiNetwork();
         };
     </script>
 </body>
